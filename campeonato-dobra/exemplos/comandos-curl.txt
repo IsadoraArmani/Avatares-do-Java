@@ -1,0 +1,42 @@
+Rodar o projeto: pelo IntelliJ (Run em CampeonatoDobraApplication) ou mvn spring-boot:run
+Rodar os testes: mvn test
+Rode os comandos de dentro da pasta exemplos.
+
+1) Criar equipe valida -> 201
+curl -i -X POST http://localhost:8080/api/equipes -H "Content-Type: application/json" -H "X-Team-Key: nome-da-equipe" -d @equipe-valida.json
+
+2) Mesma equipe de novo -> 409
+curl -i -X POST http://localhost:8080/api/equipes -H "Content-Type: application/json" -H "X-Team-Key: nome-da-equipe" -d @equipe-valida.json
+
+3) Header diferente do corpo -> 403
+curl -i -X POST http://localhost:8080/api/equipes -H "Content-Type: application/json" -H "X-Team-Key: outra-chave" -d @equipe-valida.json
+
+4) Fichas fora da regra -> 400
+curl -i -X POST http://localhost:8080/api/equipes -H "Content-Type: application/json" -H "X-Team-Key: nome-da-equipe" -d @erro-400-dois-lutadores.json
+curl -i -X POST http://localhost:8080/api/equipes -H "Content-Type: application/json" -H "X-Team-Key: nome-da-equipe" -d @erro-400-elemento-metal.json
+curl -i -X POST http://localhost:8080/api/equipes -H "Content-Type: application/json" -H "X-Team-Key: nome-da-equipe" -d @erro-400-valores-repetidos.json
+curl -i -X POST http://localhost:8080/api/equipes -H "Content-Type: application/json" -H "X-Team-Key: nome-da-equipe" -d @erro-400-ordem-repetida.json
+
+5) Consultas
+curl -i http://localhost:8080/api/equipes
+curl -i http://localhost:8080/api/equipes/1
+curl -i http://localhost:8080/api/equipes/1/lutadores
+curl -i http://localhost:8080/api/lutadores/1
+curl -i http://localhost:8080/api/lutadores/999   -> 404
+
+6) Trocar a ficha inteira do lutador 1 -> 200
+curl -i -X PUT http://localhost:8080/api/lutadores/1 -H "Content-Type: application/json" -H "X-Team-Key: nome-da-equipe" -d @put-lutador.json
+
+7) Trocar so a ordem de combate -> 200
+curl -i -X PUT http://localhost:8080/api/lutadores/1/ordem-combate -H "Content-Type: application/json" -H "X-Team-Key: nome-da-equipe" -d @put-ordem-combate.json
+
+8) Ordem repetida -> 422
+curl -i -X PUT http://localhost:8080/api/lutadores/1/ordem-combate -H "Content-Type: application/json" -H "X-Team-Key: nome-da-equipe" -d "[\"FORCA\",\"FORCA\",\"STAMINA\"]"
+
+9) Remover e repor lutador
+curl -i -X DELETE http://localhost:8080/api/lutadores/3 -H "X-Team-Key: nome-da-equipe"
+curl -i -X POST http://localhost:8080/api/equipes/1/lutadores -H "Content-Type: application/json" -H "X-Team-Key: nome-da-equipe" -d @put-lutador.json
+De novo (4o lutador) -> 422
+
+10) Enviar o time para a arena
+Troque nome e teamKey em cliente/EnviarEquipe.java e rode a classe pelo IntelliJ (botao Run no main).

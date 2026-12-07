@@ -1,0 +1,16 @@
+{
+  "nome": "LUTADOR FOGO",
+  "elemento": "FOGO",
+  "habilidades": {
+    "FORCA": 85,
+    "VELOCIDADE": 100,
+    "STAMINA": 70,
+    "INTELIGENCIA": 60,
+    "DOMINIO_TECNICA": 50
+  },
+  "ordemCombate": [
+    "VELOCIDADE",
+    "FORCA",
+    "STAMINA"
+  ]
+}

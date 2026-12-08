@@ -7,7 +7,7 @@ import java.net.http.HttpResponse;
 
 public class EnviarEquipe {
 
-    static final String ARENA = "https://qz489507-8080.brs.devtunnels.ms";
+    static final String ARENA = "https://quiver-value-subtype.ngrok-free.dev/api/equipes";
 
     public static void main(String[] args) throws Exception {
         String json = """
@@ -57,7 +57,7 @@ public class EnviarEquipe {
 
         HttpRequest req = HttpRequest.newBuilder(URI.create(ARENA + "/api/equipes"))
                 .header("Content-Type", "application/json")
-                .header("X-Team-Key", "OS-sem-dobra")
+                .header("X-Team-Key", "Avatares-do-java")
                 .header("X-Tunnel-Skip-AntiPhishing-Page", "true")
                 .POST(HttpRequest.BodyPublishers.ofString(json))
                 .build();
